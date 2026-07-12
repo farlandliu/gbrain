@@ -28,6 +28,20 @@ export const llamaServer: Recipe = {
       'https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md',
   },
   touchpoints: {
+    expansion: {
+      models: [],
+      cost_per_1m_tokens_usd: 0,
+      price_last_verified: '2026-07-11',
+    },
+    chat: {
+      models: [],
+      supports_tools: true,
+      supports_subagent_loop: true,
+      supports_prompt_cache: false,
+      cost_per_1m_input_usd: 0,
+      cost_per_1m_output_usd: 0,
+      price_last_verified: '2026-07-11',
+    },
     embedding: {
       models: [], // user-driven; whatever model the server was launched with
       user_provided_models: true,

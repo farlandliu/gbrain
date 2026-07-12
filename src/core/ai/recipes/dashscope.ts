@@ -1,9 +1,11 @@
 import type { Recipe } from '../types.ts';
 
 /**
- * Alibaba DashScope (灵积). OpenAI-compatible /embeddings endpoint at
- * dashscope-intl.aliyuncs.com. Hosts text-embedding-v2 (older) and
- * text-embedding-v3 (current; Matryoshka-aware up to 1024 dims).
+ * Alibaba DashScope (灵积). OpenAI-compatible API at
+ * dashscope-intl.aliyuncs.com. Hosts:
+ *   - Chat: qwen-max, qwen-plus, qwen-turbo (Qwen family)
+ *   - Embedding: text-embedding-v2 (older), text-embedding-v3 (current;
+ *     Matryoshka-aware up to 1024 dims)
  *
  * Reference: https://help.aliyun.com/zh/model-studio/getting-started/
  *
@@ -17,12 +19,27 @@ export const dashscope: Recipe = {
   name: 'Alibaba DashScope (灵积)',
   tier: 'openai-compat',
   implementation: 'openai-compatible',
-  base_url_default: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',
+  base_url_default: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
   auth_env: {
     required: ['DASHSCOPE_API_KEY'],
     setup_url: 'https://help.aliyun.com/zh/model-studio/getting-started/',
   },
   touchpoints: {
+    expansion: {
+      models: ['qwen-flash'],
+      cost_per_1m_tokens_usd: 0.0003,
+      price_last_verified: '2026-07-11',
+    },
+    chat: {
+      models: ['qwen-max', 'qwen-plus', 'qwen-turbo'],
+      supports_tools: true,
+      supports_subagent_loop: true,
+      supports_prompt_cache: false,
+      max_context_tokens: 131072,
+      cost_per_1m_input_usd: 0.0008,
+      cost_per_1m_output_usd: 0.002,
+      price_last_verified: '2026-07-11',
+    },
     embedding: {
       models: ['text-embedding-v3', 'text-embedding-v2'],
       default_dims: 1024,
