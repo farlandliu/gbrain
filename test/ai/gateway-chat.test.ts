@@ -51,9 +51,17 @@ describe('chat touchpoint — recipe registry', () => {
     }
   });
 
-  test('embedding-only providers (voyage, ollama) do NOT declare chat', () => {
+  test('embedding-only providers (voyage) do NOT declare chat', () => {
     expect(getRecipe('voyage')!.touchpoints.chat).toBeUndefined();
-    expect(getRecipe('ollama')!.touchpoints.chat).toBeUndefined();
+  });
+
+  test('ollama now supports chat and expansion touchpoints', () => {
+    const ollama = getRecipe('ollama');
+    expect(ollama!.touchpoints.chat).toBeDefined();
+    expect(ollama!.touchpoints.chat!.models.length).toBeGreaterThan(0);
+    expect(ollama!.touchpoints.chat!.supports_subagent_loop).toBe(true);
+    expect(ollama!.touchpoints.expansion).toBeDefined();
+    expect(ollama!.touchpoints.expansion!.models.length).toBeGreaterThan(0);
   });
 
   test('openai-compat chat recipes have base_url_default', () => {
@@ -109,8 +117,6 @@ describe('chat touchpoint — model resolver + aliases (Codex F-OV-5)', () => {
 
   test('assertTouchpoint rejects chat on embedding-only providers with a fix hint', () => {
     expect(() => assertTouchpoint(getRecipe('voyage')!, 'chat', 'voyage-3'))
-      .toThrow(AIConfigError);
-    expect(() => assertTouchpoint(getRecipe('ollama')!, 'chat', 'nomic-embed-text'))
       .toThrow(AIConfigError);
   });
 
